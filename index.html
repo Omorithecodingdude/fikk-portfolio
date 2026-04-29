@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahmat Taufik Akbar — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"Space Mono"', 'monospace'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#0d0d0d',
+                        paper: '#f4f1eb',
+                        accent: '#2563eb',
+                        dim: '#64748b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #f4f1eb;
+            --fg: #0d0d0d;
+            --muted: #64748b;
+            --accent: #2563eb;
+            --card: #ffffff;
+            --border: #e2e0d8;
+        }
+        .dark {
+            --bg: #0d0f14;
+            --fg: #e8e6e0;
+            --muted: #8892a4;
+            --accent: #60a5fa;
+            --card: #141820;
+            --border: #1e2432;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'Syne', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.5;
+        }
+
+        .nav-link {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.2s;
+        }
+        .nav-link:hover { color: var(--fg); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Hero */
+        .hero-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .hero-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(3rem, 10vw, 7rem);
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+        }
+
+        .accent-bar {
+            display: inline-block;
+            width: 3rem;
+            height: 3px;
+            background: var(--accent);
+            vertical-align: middle;
+            margin-right: 0.75rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+
+        .skill-pill {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: var(--border);
+            color: var(--muted);
+            display: inline-block;
+            margin: 0.25rem;
+            letter-spacing: 0.04em;
+        }
+
+        .project-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Section label */
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        /* Timeline dot */
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        /* Diagonal section divider */
+        .diagonal-top {
+            clip-path: polygon(0 4%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .diagonal-bottom {
+            clip-path: polygon(0 0%, 100% 0%, 100% 96%, 0 100%);
+        }
+
+        /* Fade-in animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* CTA button */
+        .btn-primary {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            padding: 0.75rem 2rem;
+            background: var(--fg);
+            color: var(--bg);
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .btn-ghost {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            padding: 0.75rem 2rem;
+            border: 1px solid var(--border);
+            color: var(--fg);
+            border-radius: 999px;
+            transition: border-color 0.2s, color 0.2s, transform 0.2s;
+            text-decoration: none;
+        }
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.03);
+        }
+
+        /* Theme toggle */
+        #theme-toggle {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            padding: 0.4rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        #theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Hamburger */
+        .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { display: block; width: 22px; height: 2px; background: var(--fg); border-radius: 2px; transition: all 0.3s; }
+
+        /* Mobile menu */
+        #mobile-menu {
+            display: none;
+            position: fixed;
+            top: 56px;
+            left: 0; right: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            z-index: 49;
+        }
+        #mobile-menu.open { display: block; }
+        #mobile-menu a {
+            display: block;
+            padding: 0.75rem 0;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            letter-spacing: 0.08em;
+        }
+        #mobile-menu a:last-child { border-bottom: none; }
+
+        footer { background: var(--card); border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav style="background: var(--bg); border-bottom: 1px solid var(--border);" class="fixed w-full z-50 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+            <span style="font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--accent); letter-spacing:0.08em;">TAUFIK.DEV</span>
+
+            <div class="flex items-center gap-6">
+                <ul class="hidden md:flex gap-8">
+                    <li><a href="#hero" class="nav-link">home</a></li>
+                    <li><a href="#about" class="nav-link">about</a></li>
+                    <li><a href="#skills" class="nav-link">skills</a></li>
+                    <li><a href="#projects" class="nav-link">projects</a></li>
+                    <li><a href="#contact" class="nav-link">contact</a></li>
+                </ul>
+                <button id="theme-toggle">◐ theme</button>
+                <button class="hamburger md:hidden" id="hamburger-btn" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu">
+        <a href="#hero">home</a>
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#projects">projects</a>
+        <a href="#contact">contact</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero" class="min-h-screen flex items-center pt-14">
+        <div class="max-w-6xl mx-auto px-6 py-24 w-full">
+            <div class="fade-up" style="transition-delay:0.1s">
+                <p class="hero-label mb-6">// kelas 11-A · TJKT · SMKN 3 Banjarmasin · 2026</p>
+            </div>
+            <div class="fade-up" style="transition-delay:0.2s">
+                <h1 class="hero-name mb-2">Rahmat</h1>
+                <h1 class="hero-name mb-2">Taufik</h1>
+                <h1 class="hero-name mb-8" style="color: var(--accent)">Akbar.</h1>
+            </div>
+            <div class="fade-up" style="transition-delay:0.35s; max-width: 560px;">
+                <p style="color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem;">
+                    Teknisi muda dengan minat di bidang jaringan komputer dan pengembangan web. Aktif belajar konfigurasi jaringan dan pemrograman secara otodidak.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#projects" class="btn-primary">Lihat Projects →</a>
+                    <a href="#contact" class="btn-ghost">Hubungi Saya</a>
+                </div>
+            </div>
+
+            <!-- floating badge -->
+            <div class="fade-up" style="transition-delay:0.5s; margin-top:4rem;">
+                <div style="display:inline-flex; align-items:center; gap:0.5rem; border:1px solid var(--border); border-radius:999px; padding:0.4rem 1rem; font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.08em;">
+                    <span style="width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+                    OPEN FOR COLLABORATION
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="background: var(--card); padding: 6rem 0;">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <p class="section-label">// about me</p>
+                    <h2 class="section-title mb-6">Halo, aku Taufik.</h2>
+                    <p style="color:var(--muted); line-height:1.8; margin-bottom:1.25rem;">
+                        Siswa jurusan <strong style="color:var(--fg)">Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</strong> yang punya ketertarikan besar pada dunia jaringan sekaligus dunia pemrograman.
+                    </p>
+                    <p style="color:var(--muted); line-height:1.8; margin-bottom:1.25rem;">
+                        Di sekolah, aku belajar konfigurasi Router TP-Link dan MikroTik. Di luar sekolah, aku ngulik Python, HTML/CSS/JS, dan PHP serta SQL — mostly otodidak dari dokumentasi dan trial-error.
+                    </p>
+                    <p style="color:var(--muted); line-height:1.8;">
+                        Prinsipku simpel: <em style="color:var(--fg)">kalau belum pernah gagal, berarti belum cukup nyoba.</em>
+                    </p>
+                </div>
+                <div class="fade-up" style="transition-delay:0.15s;">
+                    <div style="border:1px solid var(--border); border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+                        <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--accent); letter-spacing:0.15em; margin-bottom:0.5rem;">// QUICK FACTS</div>
+                        <div class="flex gap-4 items-start">
+                            <div class="timeline-dot"></div>
+                            <div>
+                                <div style="font-weight:700; font-size:0.9rem;">Kelas 11-A TJKT</div>
+                                <div style="font-size:0.8rem; color:var(--muted);">SMKN 3 Banjarmasin – Teknik Jaringan Komputer & Telekomunikasi</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="timeline-dot"></div>
+                            <div>
+                                <div style="font-weight:700; font-size:0.9rem;">Networking Enthusiast</div>
+                                <div style="font-size:0.8rem; color:var(--muted);">MikroTik, TP-Link, Cisco Packet Tracer</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="timeline-dot"></div>
+                            <div>
+                                <div style="font-weight:700; font-size:0.9rem;">Self-taught Dev</div>
+                                <div style="font-size:0.8rem; color:var(--muted);">Python · HTML/CSS/JS · PHP & MySQL</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="timeline-dot"></div>
+                            <div>
+                                <div style="font-weight:700; font-size:0.9rem;">Banjarmasin, Kalimantan Selatan</div>
+                                <div style="font-size:0.8rem; color:var(--muted);">Indonesia 🇮🇩</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" style="padding: 6rem 0;">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-up text-center mb-14">
+                <p class="section-label">// technical skills</p>
+                <h2 class="section-title">Yang Bisa Aku Lakukan</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Networking -->
+                <div class="card p-6 fade-up" style="transition-delay:0.05s">
+                    <div style="font-size:1.75rem; margin-bottom:1rem;">🌐</div>
+                    <div style="font-weight:700; margin-bottom:0.4rem; font-size:1rem;">Networking</div>
+                    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem; line-height:1.6;">Konfigurasi perangkat jaringan & manajemen koneksi.</div>
+                    <div>
+                        <span class="skill-pill">MikroTik</span>
+                        <span class="skill-pill">TP-Link</span>
+                        <span class="skill-pill">V-Lan</span>
+                        <span class="skill-pill">Firewall</span>
+                        <span class="skill-pill">DHCP</span>
+                    </div>
+                </div>
+
+                <!-- Server / Sysadmin -->
+                <div class="card p-6 fade-up" style="transition-delay:0.1s">
+                    <div style="font-size:1.75rem; margin-bottom:1rem;">🖥️</div>
+                    <div style="font-weight:700; margin-bottom:0.4rem; font-size:1rem;">Server & OS</div>
+                    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem; line-height:1.6;">Setup dan administrasi server berbasis Linux & Windows.</div>
+                    <div>
+                        <span class="skill-pill">Linux Debian dan Ubuntu</span>
+                        <span class="skill-pill">VMWare</span>
+                        <span class="skill-pill">Windows Server</span>
+                        <span class="skill-pill">VirtualBox</span>
+                    </div>
+                </div>
+
+                <!-- Programming -->
+                <div class="card p-6 fade-up" style="transition-delay:0.15s">
+                    <div style="font-size:1.75rem; margin-bottom:1rem;">💻</div>
+                    <div style="font-weight:700; margin-bottom:0.4rem; font-size:1rem;">Programming</div>
+                    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem; line-height:1.6;">Membuat aplikasi dan halaman web dari nol.</div>
+                    <div>
+                        <span class="skill-pill">Python</span>
+                        <span class="skill-pill">HTML</span>
+                        <span class="skill-pill">CSS</span>
+                        <span class="skill-pill">JavaScript</span>
+                        <span class="skill-pill">PHP</span>
+                        <span class="skill-pill">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="card p-6 fade-up" style="transition-delay:0.2s">
+                    <div style="font-size:1.75rem; margin-bottom:1rem;">🔧</div>
+                    <div style="font-weight:700; margin-bottom:0.4rem; font-size:1rem;">Tools</div>
+                    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem; line-height:1.6;">Tools developer essensial yang digunakan.</div>
+                    <div>
+                        <span class="skill-pill">VS Code</span>
+                        <span class="skill-pill">Winbox</span>
+                        <span class="skill-pill">Cisco Packet Tracer</span>
+                        <span class="skill-pill">Github & Git</span>
+                        <span class="skill-pill">Terminal</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="background: var(--card); padding: 6rem 0;">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-up text-center mb-14">
+                <p class="section-label">// my projects</p>
+                <h2 class="section-title">Yang Pernah Aku Buat</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- Project 1: Password Generator -->
+                <div class="card p-7 fade-up" style="transition-delay:0.05s">
+                    <div style="font-family:'Space Mono',monospace; font-size:2rem; margin-bottom:1.25rem; line-height:1;">🐍</div>
+                    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:0.75rem;">
+                        <h3 style="font-weight:700; font-size:1.1rem; line-height:1.3;">Password Generator</h3>
+                        <span class="project-tag" style="background:rgba(234,179,8,0.12); color:#ca8a04; flex-shrink:0;">Python</span>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--muted); line-height:1.7; margin-bottom:1.25rem;">
+                        Aplikasi CLI berbasis Python untuk generate password acak dengan panjang dan karakter yang bisa dikustomisasi. Memanfaatkan library <code style="font-size:0.8rem; background:var(--border); padding:0.1rem 0.4rem; border-radius:4px;">secrets</code> untuk keamanan optimal.
+                    </p>
+                    <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.08em;">Personal Project</div>
+                </div>
+
+                <!-- Project 2: Animasi Bunga -->
+                <div class="card p-7 fade-up" style="transition-delay:0.1s">
+                    <div style="font-size:2rem; margin-bottom:1.25rem; line-height:1;">🌸</div>
+                    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:0.75rem;">
+                        <h3 style="font-weight:700; font-size:1.1rem; line-height:1.3;">Animasi Bunga</h3>
+                        <span class="project-tag" style="background:rgba(249,115,22,0.12); color:#ea580c; flex-shrink:0;">HTML/CSS/JS</span>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--muted); line-height:1.7; margin-bottom:1.25rem;">
+                        Animasi bunga interaktif berbasis web menggunakan CSS animations dan JavaScript. Mengeksplorasi teknik keyframe, transform, dan timing function untuk efek yang natural.
+                    </p>
+                    <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.08em;">Personal Project</div>
+                </div>
+
+                <!-- Project 3: Data Siswa -->
+                <div class="card p-7 fade-up" style="transition-delay:0.15s">
+                    <div style="font-size:2rem; margin-bottom:1.25rem; line-height:1;">🗄️</div>
+                    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:0.75rem;">
+                        <h3 style="font-weight:700; font-size:1.1rem; line-height:1.3;">Data Siswa SMK</h3>
+                        <span class="project-tag" style="background:rgba(99,102,241,0.12); color:#6366f1; flex-shrink:0;">PHP · SQL</span>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--muted); line-height:1.7; margin-bottom:1.25rem;">
+                        Sistem manajemen data siswa berbasis web dengan PHP dan MySQL. Fitur CRUD — tambah, lihat, edit, dan hapus data siswa melalui antarmuka web sederhana.
+                    </p>
+                    <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.08em;">Personal Project</div>
+                </div>
+
+                <!-- Project 4: MikroTik -->
+                <div class="card p-7 fade-up" style="transition-delay:0.2s">
+                    <div style="font-size:2rem; margin-bottom:1.25rem; line-height:1;">📡</div>
+                    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:0.75rem;">
+                        <h3 style="font-weight:700; font-size:1.1rem; line-height:1.3;">Konfigurasi MikroTik</h3>
+                        <span class="project-tag" style="background:rgba(37,99,235,0.12); color:#2563eb; flex-shrink:0;">Networking</span>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--muted); line-height:1.7; margin-bottom:1.25rem;">
+                        Praktik konfigurasi router MikroTik meliputi mode Bridge, setup Hotspot gateway, dan konfigurasi WLAN. Menggunakan Winbox sebagai interface manajemen.
+                    </p>
+                    <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.08em;">Praktik TJKT</div>
+                </div>
+
+                <!-- Project 5: TP-Link -->
+                <div class="card p-7 fade-up" style="transition-delay:0.25s">
+                    <div style="font-size:2rem; margin-bottom:1.25rem; line-height:1;">🔗</div>
+                    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:0.75rem;">
+                        <h3 style="font-weight:700; font-size:1.1rem; line-height:1.3;">Konfigurasi TP-Link</h3>
+                        <span class="project-tag" style="background:rgba(37,99,235,0.12); color:#2563eb; flex-shrink:0;">Networking</span>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--muted); line-height:1.7; margin-bottom:1.25rem;">
+                        Konfigurasi router TP-Link untuk pemblokiran website menggunakan parental control dan setup mode WISP (Wireless Internet Service Provider) untuk repeater jaringan.
+                    </p>
+                    <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.08em;">Praktik TJKT</div>
+                </div>
+
+                <!-- Coming soon -->
+                <div class="card p-7 fade-up" style="transition-delay:0.3s; border-style:dashed; opacity:0.6;">
+                    <div style="font-size:2rem; margin-bottom:1.25rem; line-height:1;">✦</div>
+                    <h3 style="font-weight:700; font-size:1.1rem; line-height:1.3; margin-bottom:0.75rem;">More Coming Soon</h3>
+                    <p style="font-size:0.85rem; color:var(--muted); line-height:1.7;">
+                        Masih aktif belajar dan ngulik hal baru. Stay tuned!
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding: 6rem 0;">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <div class="fade-up">
+                <p class="section-label">// contact</p>
+                <h2 class="section-title mb-6">Let's Connect.</h2>
+                <p style="color:var(--muted); line-height:1.8; max-width:480px; margin:0 auto 2.5rem;">
+                    Mau kolaborasi, diskusi tentang jaringan, atau sekedar ngobrol soal tech? Jangan sungkan buat reach out.
+                </p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <a href="mailto:rahmatupik4@gmail.com" class="btn-primary">📧 Email Aku</a>
+                    <a href="https://github.com/omorithecodingdude" target="_blank" class="btn-ghost">GitHub →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="padding:2rem 0; text-align:center;">
+        <p style="font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; color:var(--muted);">
+            © 2026 RAHMAT TAUFIK AKBAR · BUILT WITH 🔧 & ☕
+        </p>
+    </footer>
+
+    <script>
+        // THEME TOGGLE
+        const btn = document.getElementById('theme-toggle');
+        const root = document.documentElement;
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                root.classList.add('dark');
+                btn.textContent = '◑ theme';
+            } else {
+                root.classList.remove('dark');
+                btn.textContent = '◐ theme';
+            }
+        }
+
+        const saved = localStorage.getItem('color-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+        btn.addEventListener('click', () => {
+            const isDark = root.classList.contains('dark');
+            const next = isDark ? 'light' : 'dark';
+            localStorage.setItem('color-theme', next);
+            applyTheme(next);
+        });
+
+        // HAMBURGER
+        const hamburger = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // FADE-UP on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+            // Trigger immediately if already in view
+        });
+
+        // Trigger hero elements immediately
+        setTimeout(() => {
+            document.querySelectorAll('#hero .fade-up').forEach(el => el.classList.add('visible'));
+        }, 100);
+    </script>
+</body>
+</html>
